@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   train:
-    uses: 'JorisJonkers-dev/github-workflows/.github/workflows/crac-train.yml@658bec7f448631fbaa3f28d3a2e5708390e0c4c1' # v0.51.0
+    uses: 'JorisJonkers-dev/github-workflows/.github/workflows/crac-train.yml@44af6285162c11ae9e9ed0cba70ad1507886b347' # v0.51.2
     with:
       require-package-proxy: true
       service-matrix: >-
