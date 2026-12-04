@@ -83,6 +83,7 @@ applications:
               - auth.clients.grimoire.secret
               - auth.clients.litellm.secret
               - auth.clients.n8n.secret
+              - auth.clients.omnigent.secret
               - auth.clients.outline.secret
               - auth.clients.tribelt.secret
               - auth.clients.vault.secret

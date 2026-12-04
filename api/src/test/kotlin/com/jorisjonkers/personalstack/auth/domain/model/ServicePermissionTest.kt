@@ -50,6 +50,8 @@ class ServicePermissionTest {
         "memory-mcp.jorisjonkers.dev, MEMORY_MCP",
         "litellm.jorisjonkers.dev, LITELLM",
         "litellm.jorisjonkers.test, LITELLM",
+        "omnigent.jorisjonkers.dev, OMNIGENT",
+        "omnigent.jorisjonkers.test, OMNIGENT",
     )
     fun `fromHost resolves production and local dev hostnames`(
         host: String,

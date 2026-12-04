@@ -586,6 +586,14 @@ class OAuth2FlowIntegrationTest : IntegrationTestBase() {
         )
         assertThat(litellmClient.clientSettings.isRequireProofKey).isTrue()
 
+        val omnigentClient = registeredClientRepository.findByClientId("omnigent")
+        assertThat(omnigentClient).isNotNull()
+        assertThat(omnigentClient!!.redirectUris).containsExactlyInAnyOrder(
+            "https://omnigent.jorisjonkers.dev/auth/callback",
+            "https://omnigent.jorisjonkers.test/auth/callback",
+        )
+        assertThat(omnigentClient.clientSettings.isRequireProofKey).isTrue()
+
         val grimoireClient = registeredClientRepository.findByClientId("grimoire")
         assertThat(grimoireClient).isNotNull()
         assertThat(grimoireClient!!.redirectUris).contains("https://grimoire.jorisjonkers.test/oidc/callback")

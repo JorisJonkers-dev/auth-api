@@ -272,4 +272,38 @@ class RegisteredClientsTest {
         assertThat(litellmClientOrNull("   ")).isNull()
         assertThat(litellmClientOrNull("<no value>")).isNull()
     }
+
+    @Test
+    fun `omnigent is a confidential PKCE client pinned to the server's sign-in callback`() {
+        val client = buildOmnigentClient("omnigent-test-secret")
+
+        assertThat(client.id).isEqualTo(UUID.nameUUIDFromBytes("omnigent".toByteArray()).toString())
+        assertThat(client.clientId).isEqualTo("omnigent")
+        assertThat(client.clientSecret).isEqualTo("{noop}omnigent-test-secret")
+        assertThat(client.clientAuthenticationMethods)
+            .containsExactlyInAnyOrder(
+                ClientAuthenticationMethod.CLIENT_SECRET_BASIC,
+                ClientAuthenticationMethod.CLIENT_SECRET_POST,
+            )
+        assertThat(client.clientSettings.isRequireProofKey).isTrue
+        assertThat(client.clientSettings.isRequireAuthorizationConsent).isFalse
+        assertThat(client.authorizationGrantTypes).containsExactly(AuthorizationGrantType.AUTHORIZATION_CODE)
+        assertThat(client.scopes)
+            .containsExactlyInAnyOrder(OidcScopes.OPENID, OidcScopes.PROFILE, OidcScopes.EMAIL)
+        // Omnigent builds the callback as <OMNIGENT_OIDC_REDIRECT_URI>, its public URL plus
+        // /auth/callback; the desktop and mobile apps sign in through the server, not here.
+        assertThat(client.redirectUris)
+            .containsExactlyInAnyOrder(
+                "https://omnigent.jorisjonkers.dev/auth/callback",
+                "https://omnigent.jorisjonkers.test/auth/callback",
+            )
+    }
+
+    @Test
+    fun `omnigent is registered only once a real secret is supplied`() {
+        assertThat(omnigentClientOrNull("s3cr3t-from-vault")?.clientId).isEqualTo("omnigent")
+        assertThat(omnigentClientOrNull("")).isNull()
+        assertThat(omnigentClientOrNull("   ")).isNull()
+        assertThat(omnigentClientOrNull("<no value>")).isNull()
+    }
 }
