@@ -208,6 +208,7 @@ class ForwardAuthIntegrationTest : IntegrationTestBase() {
             "tribelt",
             "grimoire",
             "digital-strategy",
+            "omnigent",
         ).forEach { subdomain ->
             mockMvc
                 .get("/api/v1/auth/verify") {

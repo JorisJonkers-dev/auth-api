@@ -169,6 +169,8 @@ class AuthorizationServerConfig(
         @Value("\${auth.clients.findability-explorer.secret:}") findabilityExplorerSecret: String,
         // No fallback either: the LiteLLM client is registered once its Vault key exists.
         @Value("\${auth.clients.litellm.secret:}") litellmSecret: String,
+        // No fallback either: the Omnigent client is registered once its Vault key exists.
+        @Value("\${auth.clients.omnigent.secret:}") omnigentSecret: String,
     ): RegisteredClientRepository =
         InMemoryRegisteredClientRepository(
             listOfNotNull(
@@ -189,6 +191,7 @@ class AuthorizationServerConfig(
                 grimoireClientOrNull(grimoireSecret),
                 findabilityExplorerClientOrNull(findabilityExplorerSecret),
                 litellmClientOrNull(litellmSecret),
+                omnigentClientOrNull(omnigentSecret),
             ),
         )
 
@@ -331,6 +334,9 @@ class AuthorizationServerConfig(
                 // Only proxy admins use the UI; refusing here keeps a code from being issued to
                 // somebody without the grant, and LiteLLM maps only ROLE_ADMIN to proxy admin.
                 "litellm" to ServicePermission.LITELLM,
+                // Omnigent signs anybody in whom auth-api vouches for; refusing here is its only
+                // per-user gate.
+                "omnigent" to ServicePermission.OMNIGENT,
             )
     }
 }

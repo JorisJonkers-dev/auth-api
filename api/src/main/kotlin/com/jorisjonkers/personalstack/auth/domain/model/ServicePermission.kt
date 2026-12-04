@@ -105,6 +105,10 @@ enum class ServicePermission(
     // workstations can reach it headlessly. The caller's own LiteLLM virtual key travels in the
     // x-litellm-api-key header, so it does not collide with the edge's Authorization bearer token.
     LITELLM("litellm"),
+
+    // The Omnigent agent server at omnigent.jorisjonkers.dev runs its own OIDC flow from an
+    // anonymous route; the grant is enforced at the authorize endpoint.
+    OMNIGENT("omnigent"),
     ;
 
     val subdomains: Set<String> = subdomains.toSet()
