@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.0](https://github.com/JorisJonkers-dev/auth-api/compare/v0.23.3...v0.24.0) (2026-12-04)
+
+
+### Features
+
+* **auth:** register Omnigent as an OIDC client ([#170](https://github.com/JorisJonkers-dev/auth-api/issues/170)) ([ada92ee](https://github.com/JorisJonkers-dev/auth-api/commit/ada92ee18e139f2e9f984dcacd02ab4c6f01078f))
+
 ## [0.23.3](https://github.com/JorisJonkers-dev/auth-api/compare/v0.23.2...v0.23.3) (2026-11-19)
 
 
