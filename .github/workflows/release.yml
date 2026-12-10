@@ -55,7 +55,6 @@ jobs:
       packages: write
       id-token: write
     with:
-      require-package-proxy: true
       spec-path: client-spec/openapi/auth-api.json
       api-name: auth-api
       version: ${{ needs.release-please.outputs.tag_name }}
@@ -68,4 +67,3 @@ jobs:
     secrets:
       packages-token: ${{ secrets.GITHUB_TOKEN }}
       node-auth-token: ${{ secrets.GITHUB_TOKEN }}
-      PACKAGES_PROXY_TOKEN: ${{ secrets.PACKAGES_PROXY_TOKEN }}
