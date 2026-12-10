@@ -11,7 +11,6 @@ jobs:
   train:
     uses: 'JorisJonkers-dev/github-workflows/.github/workflows/crac-train.yml@v1'
     with:
-      require-package-proxy: true
       service-matrix: >-
         [
           {
@@ -27,4 +26,3 @@ jobs:
         ]
     secrets:
       packages-token: '${{ secrets.GITHUB_TOKEN }}'
-      PACKAGES_PROXY_TOKEN: '${{ secrets.PACKAGES_PROXY_TOKEN }}'

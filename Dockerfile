@@ -12,45 +12,32 @@ COPY gradle/ gradle/
 COPY api/build.gradle.kts api/
 COPY client-spec/build.gradle.kts client-spec/
 COPY client-spec/openapi/auth-api.json client-spec/openapi/auth-api.json
-# Init script that routes Gradle through the packages proxy when the
-# packages-netrc secret is present; without it, it does nothing.
-COPY docker/packages-proxy.init.gradle.kts /opt/packages-proxy.init.gradle.kts
 
 # Resolve dependencies (cached unless build files change)
-RUN --mount=type=secret,id=packages-netrc,target=/run/secrets/packages-netrc,required=false \
-    --mount=type=secret,id=github_token \
+RUN --mount=type=secret,id=github_token \
     --mount=type=secret,id=github_actor \
     set -eu; \
     GITHUB_TOKEN="$(cat /run/secrets/github_token)"; \
     GITHUB_ACTOR="$(cat /run/secrets/github_actor)"; \
     export GITHUB_TOKEN GITHUB_ACTOR; \
-    gradle -I /opt/packages-proxy.init.gradle.kts :api:dependencies --no-daemon || true
+    gradle :api:dependencies --no-daemon || true
 
 # Layer 2: Copy source code and build
 COPY api/src/main/ api/src/main/
-RUN --mount=type=secret,id=packages-netrc,target=/run/secrets/packages-netrc,required=false \
-    --mount=type=secret,id=github_token \
+RUN --mount=type=secret,id=github_token \
     --mount=type=secret,id=github_actor \
     set -eu; \
     GITHUB_TOKEN="$(cat /run/secrets/github_token)"; \
     GITHUB_ACTOR="$(cat /run/secrets/github_actor)"; \
     export GITHUB_TOKEN GITHUB_ACTOR; \
-    gradle -I /opt/packages-proxy.init.gradle.kts :api:bootJar --no-daemon
+    gradle :api:bootJar --no-daemon
 
 # Eclipse Temurin only used here for the otel jar download — its alpine
 # variant has curl out of the box and is small. The runtime stage has
 # moved to BellSoft Liberica below.
 # Only downloads a jar, so likewise native.
 FROM --platform=$BUILDPLATFORM eclipse-temurin:25-jre-alpine AS otel
-# apk installs through the package proxy when the build has its packages-netrc secret (CI); without it, from Alpine's own mirrors.
-RUN --mount=type=secret,id=packages-netrc,target=/root/.netrc,required=false \
-    set -e; \
-    repos=""; \
-    if [ -s /root/.netrc ]; then \
-      v=$(cut -d. -f1,2 /etc/alpine-release); \
-      repos="--repositories-file /dev/null --repository https://packages.jorisjonkers.dev/apk/alpine/v$v/main --repository https://packages.jorisjonkers.dev/apk/alpine/v$v/community"; \
-    fi; \
-    apk add --no-cache $repos curl && \
+RUN apk add --no-cache curl && \
     curl -fsSL -o /otel-javaagent.jar \
     "https://github.com/open-telemetry/opentelemetry-java-instrumentation/releases/download/v2.26.1/opentelemetry-javaagent.jar"
 
