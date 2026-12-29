@@ -1,7 +1,6 @@
 package com.jorisjonkers.personalstack.auth.flow
 
 import com.fasterxml.jackson.databind.ObjectMapper
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule
 import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.jorisjonkers.personalstack.auth.IntegrationTestBase
 import com.jorisjonkers.personalstack.common.messaging.RabbitMqMessagingProperties
@@ -35,8 +34,7 @@ class UserRegisteredEventPublishingIntegrationTest : IntegrationTestBase() {
 
     private lateinit var mockMvc: MockMvc
 
-    private val objectMapper: ObjectMapper =
-        jacksonObjectMapper().registerModule(JavaTimeModule())
+    private val objectMapper: ObjectMapper = jacksonObjectMapper()
 
     @BeforeEach
     fun setUp() {
