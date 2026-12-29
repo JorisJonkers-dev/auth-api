@@ -63,7 +63,7 @@ class GlobalExceptionHandlerTest {
                 ServletWebRequest(MockHttpServletRequest()),
             )
 
-        assertThat(response.statusCode).isEqualTo(HttpStatus.UNPROCESSABLE_ENTITY)
+        assertThat(response.statusCode).isEqualTo(HttpStatus.UNPROCESSABLE_CONTENT)
         val body = response.body!!
         assertThat(body.status).isEqualTo(422)
         assertThat(body.title).isEqualTo("Validation Error")
