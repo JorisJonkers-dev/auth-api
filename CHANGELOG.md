@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.24.1](https://github.com/JorisJonkers-dev/auth-api/compare/v0.24.0...v0.24.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** cancel superseded runs and skip label events ([#159](https://github.com/JorisJonkers-dev/auth-api/issues/159)) ([067e47b](https://github.com/JorisJonkers-dev/auth-api/commit/067e47babe7cfd4645f3e8c17cabd01b24006583))
+
 ## [0.24.0](https://github.com/JorisJonkers-dev/auth-api/compare/v0.23.3...v0.24.0) (2026-12-04)
 
 
