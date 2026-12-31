@@ -1,6 +1,6 @@
 [versions]
 jorisjonkers-commons = "0.11.1"
-jorisjonkers-conventions = "0.7.4"
+jorisjonkers-conventions = "0.7.5"
 kotlin = "2.3.21"
 
 [libraries]
